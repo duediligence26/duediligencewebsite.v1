@@ -8,6 +8,7 @@
 <meta property="og:title" content="Due Diligence: the Harmonic Scanner opens December 25">
 <meta property="og:description" content="A pattern scanner that shows its work. Every rule written down before it's tested, and every result reported, including the ones that fail.">
 <meta property="og:image" content="https://duediligence.fyi/assets/home/og.jpg">
+<meta name="author" content="Lindelof Limited">
 <meta property="og:url" content="https://duediligence.fyi/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#38383A">
@@ -50,6 +51,9 @@ h1,h2,h3{font-family:Poppins,'IBM Plex Sans',sans-serif;letter-spacing:-.01em}
 .loop path{fill:none;stroke:var(--sky);stroke-width:5;stroke-linecap:round}
 h1{font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:18px 0 18px}
 .lede{font-size:19px;color:var(--mut);margin:0 0 28px;max-width:530px}
+.what{display:flex;gap:14px;align-items:center;margin:0 0 26px;max-width:540px;background:var(--card);border:1px solid var(--line);padding:12px 14px}
+.what svg{flex:none;width:96px;height:auto}
+.what p{margin:0;font-size:15px;line-height:1.5;color:var(--mut)}.what b{color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
 .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 24px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--blue-dk);color:#fff}
@@ -127,7 +131,7 @@ footer img{height:34px;width:auto;display:block}
 footer a{color:#fff}
 footer p{margin:0}
 @media (max-width:640px){
- .shots{padding-right:24px}
+ .shots{padding:0}.shots .phone{display:none}.shots .cap{position:static;max-width:none;margin-top:12px}
  .nav{gap:0 16px;font-size:14px}
  .hs-logo{width:170px}
  .band h2,.sec h2{font-size:28px}
@@ -154,20 +158,24 @@ footer p{margin:0}
 <p class="opens">Opens Friday, <span class="loop">December 25<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 52 C 4 46, 2 18, 40 9 C 80 1, 150 2, 184 14 C 202 22, 198 44, 160 52 C 120 59, 70 58, 44 54"/></svg></span></p>
 <h1>A pattern scanner that shows its work.</h1>
 <p class="lede">The Harmonic Scanner finds harmonic chart patterns across about 2,000 stocks, ETFs and crypto, lays out each plan in plain numbers, and tracks every result in public, including the ones that fail.</p>
+<div class="what">
+<svg viewBox="0 0 120 64" role="img" aria-label="A harmonic pattern: five points, X, A, B, C and D, joined in a zigzag"><polyline points="6,56 34,10 54,38 78,18 112,50" fill="none" stroke="#2456C7" stroke-width="3" stroke-linejoin="round"/><polyline points="6,56 54,38 112,50" fill="none" stroke="#1DB5F5" stroke-width="2" stroke-dasharray="4 4"/><g font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600" fill="#15171B"><text x="0" y="64">X</text><text x="30" y="8">A</text><text x="52" y="52">B</text><text x="75" y="12">C</text><text x="112" y="62">D</text></g></svg>
+<p><b>What's a harmonic pattern?</b> A five-point zigzag (X-A-B-C-D) whose swings match set Fibonacci ratios. By the theory, price may turn where it completes. The scanner tests whether it really does.</p>
+</div>
 <div class="cta">
-<a class="btn" id="notify-btn" href="mailto:ihavealotofmoneyforthis@duediligence.fyi?subject=Tell%20me%20when%20the%20scanner%20opens">Email me when it opens</a>
+<a class="btn" id="notify-btn" href="mailto:hello@duediligence.fyi?subject=Tell%20me%20when%20the%20scanner%20opens">Email me when it opens</a>
 </div>
 <div class="notify" id="notify" hidden>
 <p>If no email window opened, send a note to this address and we'll tell you when it opens:</p>
-<div class="addr"><code id="addr">ihavealotofmoneyforthis@duediligence.fyi</code><button class="copy" type="button" id="copy">Copy address</button></div>
+<div class="addr"><code id="addr">hello@duediligence.fyi</code><button class="copy" type="button" id="copy">Copy address</button></div>
 <p class="small" id="copied" role="status" aria-live="polite"></p>
 </div>
 <p class="small">The scanner is password-protected while it's in testing.</p>
 </div>
 <div class="shots">
-<figure class="desk"><img src="assets/home/today_desktop.jpg" width="1440" height="826" alt="The scanner's Today tab: counts of triggered, in-zone and approaching setups, and plan bars for setups triggered on the latest bar"></figure>
+<figure class="desk"><img src="assets/home/card_closeup.jpg" width="1046" height="752" alt="A setup card: Costco weekly bearish AB=CD, triggered. Entry at the next open, Target 1 1,004.82, stop 1,123.00, zone 1,093.52 to 1,104.51, Target 2 934.63; weekly AB=CD setups reached Target 1 before the stop 14% of the time (618 of 4,308 past trades); a chart of the pattern"></figure>
 <figure class="phone"><img src="assets/home/today_phone.jpg" width="390" height="668" alt="The scanner on a phone"></figure>
-<p class="cap">Private beta, Dec 6, 2026. Prices from Dec 4.</p>
+<p class="cap">A setup card from the private beta, Dec 6, 2026. Prices from Dec 4; not current.</p>
 </div>
 </div></section>
 
@@ -235,7 +243,7 @@ footer p{margin:0}
 <section class="about"><div class="wrap">
 <div>
 <h2>What is Due Diligence?</h2>
-<p>An independent market research project. Every trading idea is written down before it is tested, tested on market data it has never seen, and reported plainly, including when it doesn't work.</p>
+<p>An independent market research project created by Lindelof Limited. Every trading idea is written down before it is tested, tested on market data it has never seen, and reported plainly, including when it doesn't work.</p>
 <p>It is coded with AI assistance and built to an academic standard: sources are cited in APA style, and the numbers are checked automatically against their sources.</p>
 </div>
 <p class="disc">Research and education only. Nothing here is investment advice, nothing is traded from the site, and trading can lose real money.</p>
@@ -244,7 +252,7 @@ footer p{margin:0}
 
 <footer><div class="wrap">
 <img src="assets/home/dd-logo.png" alt="Due Diligence" width="139" height="34" loading="lazy">
-<p><a href="mailto:ihavealotofmoneyforthis@duediligence.fyi">ihavealotofmoneyforthis@duediligence.fyi</a> · © 2026 Due Diligence</p>
+<p><a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a> · © 2026 Lindelof Limited</p>
 </div></footer>
 
 <script>
