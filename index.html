@@ -3,154 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Due Diligence: a pattern scanner that shows its work</title>
+<title>Due Diligence: the Harmonic Scanner opens December 25</title>
 <meta name="description" content="The Harmonic Scanner finds harmonic chart patterns across about 2,000 stocks, ETFs and crypto, lays out each plan in plain numbers, and tracks every result in public. Opens December 25, 2026.">
 <meta property="og:title" content="Due Diligence: the Harmonic Scanner opens December 25">
 <meta property="og:description" content="A pattern scanner that shows its work. Every rule written down before it's tested, and every result reported, including the ones that fail.">
 <meta property="og:image" content="https://duediligence.fyi/assets/home/og.jpg">
 <meta property="og:url" content="https://duediligence.fyi/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#38383A">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/home/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/home/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
 <style>
+:root{--paper:#F6F6F3;--card:#FFFFFF;--ink:#15171B;--mut:#4A5059;--line:#D9DAD4;--char:#38383A;--char-tx:#D5D6DA;--blue:#2456C7;--blue-dk:#1D3F94;--sky:#1DB5F5}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:#F6F6F3}
-a{color:#2456C7}a:hover{color:#1D3F94}
-a:focus-visible{outline:3px solid #F2C14E;outline-offset:3px}
-img{max-width:100%}
-@media (max-width:640px){#top>div:last-child{padding-right:24px!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+a{color:var(--blue)}a:hover{color:var(--blue-dk)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:Poppins,'IBM Plex Sans',sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.brand img{display:block;height:44px;width:auto}
+.nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0;display:inline-block}
+.nav a:hover{color:var(--blue)}
+.nav .login{color:var(--blue)}
+
+/* hero */
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero-copy{flex:1 1 420px;min-width:0}
+.hs-logo{display:block;width:210px;margin:0 0 20px}
+.opens{font-family:Poppins,sans-serif;font-weight:600;font-size:20px;margin:0 0 6px;color:var(--ink)}
+.loop{position:relative;display:inline-block;padding:0 .35em;white-space:nowrap}
+.loop svg{position:absolute;left:-6%;top:-38%;width:112%;height:176%;overflow:visible;pointer-events:none}
+.loop path{fill:none;stroke:var(--sky);stroke-width:5;stroke-linecap:round}
+h1{font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:18px 0 18px}
+.lede{font-size:19px;color:var(--mut);margin:0 0 28px;max-width:530px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 24px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--blue-dk);color:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.notify{margin-top:18px;background:var(--card);border:2px solid var(--ink);padding:14px 16px;max-width:520px;font-size:15px}
+.notify[hidden]{display:none}
+.notify p{margin:0 0 8px}
+.addr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.addr code{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#EEF0F4;padding:6px 8px;word-break:break-all}
+.copy{font:600 14px 'IBM Plex Sans',sans-serif;background:#fff;border:2px solid var(--ink);padding:6px 12px;cursor:pointer;min-height:36px}
+.small{font-size:14px;color:var(--mut);margin:14px 0 0}
+.shots{flex:1.25 1 480px;min-width:0;position:relative;padding:0 40px 60px 0}
+.shots .desk{margin:0;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--char);background:#fff}
+.shots .desk img,.shots .phone img{display:block;width:100%}
+.shots .phone{margin:0;position:absolute;right:0;bottom:0;width:34%;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--char);border-radius:14px;overflow:hidden;background:#fff}
+.shots .cap{position:absolute;left:0;bottom:8px;max-width:58%;margin:0;font:500 12px/1.4 'IBM Plex Mono',monospace;color:var(--mut)}
+
+/* dark band */
+.band{background:var(--char);color:#fff}
+.band .wrap{padding-top:68px;padding-bottom:72px}
+.band h2{font-size:34px;line-height:1.2;margin:0 0 10px}
+.band .intro{color:var(--char-tx);max-width:680px;margin:0 0 40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 32px;margin:0;padding:0;list-style:none}
+.facts li{border-top:3px solid var(--sky);padding-top:16px}
+.facts b{display:block;font:600 28px/1.2 'IBM Plex Mono',monospace;color:#fff;white-space:nowrap}
+.facts span{display:block;color:var(--char-tx);font-size:16px;line-height:1.55;margin-top:8px}
+.split{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center;margin-top:60px}
+.split figure{flex:1.3 1 440px;min-width:0;margin:0;border:2px solid #fff;box-shadow:8px 8px 0 var(--sky);background:#fff}
+.split figure img{display:block;width:100%}
+.split .txt{flex:1 1 300px;min-width:0}
+.split h3{font-size:22px;margin:0 0 12px}
+.split p{color:var(--char-tx);font-size:16px;margin:0 0 14px}
+.split .cap{font:500 12px 'IBM Plex Mono',monospace;color:#B9BBC1;margin-top:18px}
+
+/* sections */
+.sec{padding-top:76px}
+.sec h2{font-size:34px;line-height:1.2;margin:0 0 10px}
+.sec .intro{color:var(--mut);max-width:700px;margin:0 0 32px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:s}
+.steps li{background:var(--card);border:2px solid var(--ink);padding:20px}
+.steps .k{font:600 13px 'IBM Plex Mono',monospace;color:var(--blue);margin:0}
+.steps h3{font-size:18px;margin:8px 0 8px;line-height:1.3}
+.steps p{font-size:15px;color:var(--mut);margin:0;line-height:1.55}
+.steps .verdict{border-color:var(--ink);background:var(--char);color:#fff}
+.steps .verdict p{color:var(--char-tx)}.steps .verdict .k{color:var(--sky)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#EEF1F6;border:2px solid var(--ink)}
+.vid h3{font-size:17px;margin:12px 0 2px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;letter-spacing:0}
+.vid p{font-size:14px;color:var(--mut);margin:0}
+.more{margin:20px 0 0;font-size:15px;color:var(--mut)}
+.two{display:flex;flex-wrap:wrap;gap:40px 56px;padding-bottom:84px}
+.two>div{flex:1 1 400px;min-width:0}
+.road{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.road li{padding:0 0 22px 22px;position:relative}
+.road li:last-child{padding-bottom:0}
+.road li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--paper);border:2px solid var(--ink);box-sizing:border-box}
+.road li.now::before{background:var(--ink)}
+.road li.launch::before{background:var(--sky)}
+.road .k{font:600 13px 'IBM Plex Mono',monospace;color:var(--blue);margin:0}
+.road p{margin:4px 0 0;font-size:16px;line-height:1.55}
+.later{display:flex;flex-direction:column;gap:16px}
+.later div{border:2px dashed var(--ink);padding:20px}
+.later .k{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mut);margin:0}
+.later h3{font-size:19px;margin:6px 0 6px}
+.later p{font-size:15px;color:var(--mut);margin:0;line-height:1.55}
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;padding-top:48px;padding-bottom:48px;align-items:flex-start}
+.about div{flex:1 1 420px;min-width:0}
+.about h2{font-size:22px;margin:0 0 10px}
+.about p{font-size:16px;line-height:1.65;margin:0 0 12px}
+.about .disc{flex:1 1 300px;font-size:14px;color:var(--mut);border:2px solid var(--ink);background:var(--card);padding:16px;margin:0}
+footer{background:var(--char);color:var(--char-tx);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px}
+footer img{height:34px;width:auto;display:block}
+footer a{color:#fff}
+footer p{margin:0}
+@media (max-width:640px){
+ .shots{padding-right:24px}
+ .nav{gap:0 16px;font-size:14px}
+ .hs-logo{width:170px}
+ .band h2,.sec h2{font-size:28px}
+}
 </style>
 </head>
 <body>
-<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #12161C; background: #F6F6F3">
-
-<div aria-hidden="true" style="height: 10px; background: repeating-linear-gradient(135deg,#12161C 0 12px,#F2C14E 12px 24px)"></div>
-
-<header style="border-bottom: 1px solid #D9DAD4">
-<div style="max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #12161C; text-decoration: none; font-weight: 700; font-size: 17px"><picture><source srcset="assets/home/dd-logo.webp" type="image/webp"><img src="assets/home/dd-logo.png" alt="Due Diligence" width="196" height="48" style="display: block; height: 48px; width: auto"></picture></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500">
-<a href="#scanner" style="color: #12161C; text-decoration: none; padding: 10px 0">Harmonic Scanner</a>
-<a href="#how" style="color: #12161C; text-decoration: none; padding: 10px 0">How we test</a>
-<a href="#learn" style="color: #12161C; text-decoration: none; padding: 10px 0">Videos</a>
-<a href="#next" style="color: #12161C; text-decoration: none; padding: 10px 0">Coming next</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><picture><source srcset="assets/home/dd-logo.webp" type="image/webp"><img src="assets/home/dd-logo.png" alt="Due Diligence" width="197" height="48"></picture></a>
+<nav class="nav" aria-label="Main">
+<a href="#scanner">Harmonic Scanner</a>
+<a href="#how">How we test</a>
+<a href="#learn">Videos</a>
+<a href="#next">Coming next</a>
+<a class="login" href="scanner/">Tester login</a>
 </nav>
-</div>
-</header>
+</div></header>
 
-<section id="top" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: center">
-<div style="flex: 1 1 400px; min-width: 0">
-<img src="assets/home/harmonic-scanner-logo.png" alt="The Harmonic Scanner" width="257" height="129" style="display: block; width: 200px; height: auto; margin: 0 0 18px">
-<span style="display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: .08em; padding: 5px 9px; background: #12161C; color: #F2C14E">OPENS FRIDAY, DECEMBER 25</span>
-<h1 style="font-size: clamp(40px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -.015em; margin: 22px 0 18px; font-weight: 700">A pattern scanner that shows its work.</h1>
-<p style="font-size: 19px; line-height: 1.55; color: #4A5059; margin: 0 0 30px; max-width: 520px">The Harmonic Scanner finds harmonic chart patterns across about 2,000 stocks, ETFs and crypto, lays out each plan in plain numbers, and tracks every result in public, including the ones that fail.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center">
-<a href="mailto:ihavealotofmoneyforthis@duediligence.fyi?subject=Tell%20me%20when%20the%20scanner%20opens" style="display: inline-block; background: #2456C7; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 24px; border: 2px solid #12161C; box-shadow: 4px 4px 0 #12161C">Email me when it opens</a>
-<a href="scanner/" style="font-weight: 600; font-size: 16px; padding: 12px 0">Tester login</a>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="hero-copy">
+<img class="hs-logo" src="assets/home/harmonic-scanner-logo.png" alt="The Harmonic Scanner" width="257" height="129">
+<p class="opens">Opens Friday, <span class="loop">December 25<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 52 C 4 46, 2 18, 40 9 C 80 1, 150 2, 184 14 C 202 22, 198 44, 160 52 C 120 59, 70 58, 44 54"/></svg></span></p>
+<h1>A pattern scanner that shows its work.</h1>
+<p class="lede">The Harmonic Scanner finds harmonic chart patterns across about 2,000 stocks, ETFs and crypto, lays out each plan in plain numbers, and tracks every result in public, including the ones that fail.</p>
+<div class="cta">
+<a class="btn" id="notify-btn" href="mailto:ihavealotofmoneyforthis@duediligence.fyi?subject=Tell%20me%20when%20the%20scanner%20opens">Email me when it opens</a>
 </div>
-<p style="font-size: 14px; color: #4A5059; margin: 16px 0 0">The scanner is password-protected while it's in testing.</p>
+<div class="notify" id="notify" hidden>
+<p>If no email window opened, send a note to this address and we'll tell you when it opens:</p>
+<div class="addr"><code id="addr">ihavealotofmoneyforthis@duediligence.fyi</code><button class="copy" type="button" id="copy">Copy address</button></div>
+<p class="small" id="copied" role="status" aria-live="polite"></p>
 </div>
+<p class="small">The scanner is password-protected while it's in testing.</p>
+</div>
+<div class="shots">
+<figure class="desk"><img src="assets/home/today_desktop.jpg" width="1440" height="826" alt="The scanner's Today tab: counts of triggered, in-zone and approaching setups, and plan bars for setups triggered on the latest bar"></figure>
+<figure class="phone"><img src="assets/home/today_phone.jpg" width="390" height="668" alt="The scanner on a phone"></figure>
+<p class="cap">Private beta, Dec 6, 2026. Prices from Dec 4.</p>
+</div>
+</div></section>
 
-<div style="flex: 1.25 1 480px; min-width: 0; position: relative; padding: 0 40px 56px 0">
-<figure style="margin: 0; border: 2px solid #12161C; box-shadow: 8px 8px 0 #12161C; background: #FFFFFF">
-<img src="assets/home/today_desktop.jpg" width="1440" height="826" alt="The scanner's Today tab: counts of triggered, in-zone and approaching setups, and plan bars for setups triggered on the latest bar" style="display: block; width: 100%; height: auto">
-</figure>
-<figure style="margin: 0; position: absolute; right: 0; bottom: 0; width: 34%; border: 2px solid #12161C; box-shadow: 6px 6px 0 #12161C; background: #FFFFFF; border-radius: 14px; overflow: hidden">
-<img loading="lazy" decoding="async" src="assets/home/today_phone.jpg" width="390" height="668" alt="The scanner on a phone" style="display: block; width: 100%; height: auto">
-</figure>
-<p style="position: absolute; left: 0; bottom: 6px; max-width: 58%; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4A5059">Private beta, Dec 6, 2026. Prices from Dec 4.</p>
+<section class="band" id="scanner"><div class="wrap">
+<h2>What the scanner does</h2>
+<p class="intro">Harmonic patterns are price shapes built from Fibonacci ratios. The scanner finds them, then gives you the plan and the history behind each one.</p>
+<ul class="facts">
+<li><b>~2,000</b><span>stocks, ETFs and crypto scanned on daily and weekly charts.</span></li>
+<li><b>Every day</b><span>a full scan after the close, with price refreshes from before the open to the last half hour.</span></li>
+<li><b>Checked</b><span>every number on the page against its source before it publishes. If a check fails, the page doesn't update.</span></li>
+<li><b>On record</b><span>paper trades logged before they open and graded with fixed rules. Nothing is placed, nothing is hand-picked.</span></li>
+</ul>
+<div class="split">
+<figure><img src="assets/home/options_desktop.jpg" width="1440" height="826" loading="lazy" alt="The Options tab: up to five option plays from finished patterns, each with its expected value and the chart behind it"></figure>
+<div class="txt">
+<h3>Every setup, one card</h3>
+<p>Entry, stop, zone and both targets. How often that pattern reached its first target before the stop, with the sample size. A chart of the pattern on real bars.</p>
+<p>The Options tab lists up to five plays a day from finished patterns, with a liquid contract and a positive expected value at the ask.</p>
+<p class="cap">Screenshot: private beta, Dec 6, 2026. Not current prices.</p>
 </div>
-</section>
+</div>
+</div></section>
 
-<section id="scanner" style="background: #12161C; color: #F6F6F3">
-<div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px">
-<h2 style="font-size: 32px; line-height: 1.2; margin: 0 0 10px; font-weight: 700">What the scanner does</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #C9CCD2; margin: 0 0 36px; max-width: 680px">Harmonic patterns are price shapes built from Fibonacci ratios. The scanner finds them, then gives you the plan and the history behind each one.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px">
-<div style="border-top: 3px solid #F2C14E; padding-top: 16px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 600; margin: 0; color: #FFFFFF">~2,000</p><p style="font-size: 16px; line-height: 1.55; margin: 8px 0 0; color: #C9CCD2">stocks, ETFs and crypto scanned on daily and weekly charts.</p></div>
-<div style="border-top: 3px solid #F2C14E; padding-top: 16px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 600; margin: 0; color: #FFFFFF">Every day</p><p style="font-size: 16px; line-height: 1.55; margin: 8px 0 0; color: #C9CCD2">a full scan after the close, with price refreshes from before the open to the last half hour.</p></div>
-<div style="border-top: 3px solid #F2C14E; padding-top: 16px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 600; margin: 0; color: #FFFFFF">Checked</p><p style="font-size: 16px; line-height: 1.55; margin: 8px 0 0; color: #C9CCD2">every number on the page against its source before it publishes. If a check fails, the page doesn't update.</p></div>
-<div style="border-top: 3px solid #F2C14E; padding-top: 16px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 600; margin: 0; color: #FFFFFF">On the record</p><p style="font-size: 16px; line-height: 1.55; margin: 8px 0 0; color: #C9CCD2">paper trades logged before they open and graded with fixed rules. Nothing is placed, nothing is hand-picked.</p></div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; margin-top: 56px">
-<figure style="flex: 1.3 1 440px; min-width: 0; margin: 0; border: 2px solid #F6F6F3; box-shadow: 8px 8px 0 #F2C14E; background: #FFFFFF">
-<img loading="lazy" decoding="async" src="assets/home/options_desktop.jpg" width="1440" height="826" alt="The Options tab: up to five option plays from finished patterns, each with its expected value and the chart behind it" style="display: block; width: 100%; height: auto">
-</figure>
-<div style="flex: 1 1 300px; min-width: 0">
-<h3 style="font-size: 22px; margin: 0 0 12px">Every setup, one card</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #C9CCD2; margin: 0 0 14px">Entry, stop, zone and both targets. How often that pattern reached its first target before the stop, with the sample size. A chart of the pattern on real bars.</p>
-<p style="font-size: 16px; line-height: 1.6; color: #C9CCD2; margin: 0">The Options tab lists up to five plays a day from finished patterns, with a liquid contract and a positive expected value at the ask.</p>
-<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A9AEB7; margin: 18px 0 0">Screenshot: private beta, Dec 6, 2026. Not current prices.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="how" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 24px">
-<h2 style="font-size: 32px; line-height: 1.2; margin: 0 0 10px; font-weight: 700">How we test</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #4A5059; margin: 0 0 32px; max-width: 700px">Most trading tools show their wins. This one is built to find out whether an idea works, and to say so plainly when it doesn't.</p>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<li style="background: #FFFFFF; border: 2px solid #12161C; padding: 20px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">STEP 1</p><h3 style="font-size: 19px; margin: 8px 0 8px">Write the rule down first</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5059; margin: 0">Every test is dated and frozen before anyone sees a result, so nothing is tuned after the fact.</p></li>
-<li style="background: #FFFFFF; border: 2px solid #12161C; padding: 20px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">STEP 2</p><h3 style="font-size: 19px; margin: 8px 0 8px">Test on years it hasn't seen</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5059; margin: 0">Rules are built on 2021–2024 and checked on 2025 onward, with costs and slippage counted.</p></li>
-<li style="background: #FFFFFF; border: 2px solid #12161C; padding: 20px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">STEP 3</p><h3 style="font-size: 19px; margin: 8px 0 8px">Beat random, or it doesn't count</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5059; margin: 0">Each rule is compared with random entries, and the bar rises with every test we've ever run.</p></li>
-<li style="background: #FFFFFF; border: 2px solid #12161C; padding: 20px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">STEP 4</p><h3 style="font-size: 19px; margin: 8px 0 8px">Report it, either way</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5059; margin: 0">"No edge" is a result too, and it's published. So far, no rule has passed.</p></li>
+<section class="sec" id="how"><div class="wrap">
+<h2>How we test</h2>
+<p class="intro">Most trading tools show their wins. This one is built to find out whether an idea works, and to say so plainly when it doesn't.</p>
+<ol class="steps">
+<li><p class="k">STEP 1</p><h3>Write the rule down first</h3><p>Every test is dated and frozen before anyone sees a result, so nothing is tuned after the fact.</p></li>
+<li><p class="k">STEP 2</p><h3>Test on years it hasn't seen</h3><p>Rules are built on 2021–2024 and checked on 2025 onward, with costs and slippage counted.</p></li>
+<li><p class="k">STEP 3</p><h3>Beat random, or it doesn't count</h3><p>Each rule is compared with random entries, and the bar rises with every test we've ever run.</p></li>
+<li class="verdict"><p class="k">STEP 4</p><h3>Report it, either way</h3><p>"No edge" is a result too, and it's published. So far, no rule has passed.</p></li>
 </ol>
-</section>
+</div></section>
 
-<section id="learn" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin-bottom: 24px">
-<div><h2 style="font-size: 32px; line-height: 1.2; margin: 0 0 8px; font-weight: 700">Learn the basics</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #4A5059; margin: 0; max-width: 620px">Eight short explainers, about a minute each. Captions on screen, no voiceover.</p></div>
+<section class="sec" id="learn"><div class="wrap">
+<h2>Learn the basics</h2>
+<p class="intro">Short explainers, about a minute each. Captions on screen, no voiceover.</p>
+<div class="vids">
+<div class="vid"><video controls preload="none" playsinline poster="scanner/learn/learn-1.jpg" width="1920" height="1080" aria-label="What is a harmonic pattern?"><source src="scanner/learn/learn-1.mp4" type="video/mp4"></video><h3>What is a harmonic pattern?</h3><p>1 min 8 s</p></div>
+<div class="vid"><video controls preload="none" playsinline poster="scanner/learn/learn-2.jpg" width="1920" height="1080" aria-label="Reading a setup card"><source src="scanner/learn/learn-2.mp4" type="video/mp4"></video><h3>Reading a setup card</h3><p>1 min 17 s</p></div>
+<div class="vid"><video controls preload="none" playsinline poster="scanner/learn/learn-6.jpg" width="1920" height="1080" aria-label="How we test"><source src="scanner/learn/learn-6.mp4" type="video/mp4"></video><h3>How we test</h3><p>1 min 7 s</p></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
-<a href="scanner/learn/learn-1.mp4" style="display: block; color: #12161C; text-decoration: none"><img loading="lazy" decoding="async" src="scanner/learn/learn-1.jpg" width="1920" height="1080" alt="" style="display: block; width: 100%; height: auto; border: 2px solid #12161C"><p style="font-size: 17px; font-weight: 600; margin: 12px 0 2px">What is a harmonic pattern?</p><p style="font-size: 14px; color: #4A5059; margin: 0">1 min 8 s</p></a>
-<a href="scanner/learn/learn-2.mp4" style="display: block; color: #12161C; text-decoration: none"><img loading="lazy" decoding="async" src="scanner/learn/learn-2.jpg" width="1920" height="1080" alt="" style="display: block; width: 100%; height: auto; border: 2px solid #12161C"><p style="font-size: 17px; font-weight: 600; margin: 12px 0 2px">Reading a setup card</p><p style="font-size: 14px; color: #4A5059; margin: 0">1 min 17 s</p></a>
-<a href="scanner/learn/learn-6.mp4" style="display: block; color: #12161C; text-decoration: none"><img loading="lazy" decoding="async" src="scanner/learn/learn-6.jpg" width="1920" height="1080" alt="" style="display: block; width: 100%; height: auto; border: 2px solid #12161C"><p style="font-size: 17px; font-weight: 600; margin: 12px 0 2px">How we test</p><p style="font-size: 14px; color: #4A5059; margin: 0">1 min 7 s</p></a>
-</div>
-</section>
+<p class="more">Five more explainers are on the scanner page.</p>
+</div></section>
 
-<section id="next" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 80px">
-<div style="display: flex; flex-wrap: wrap; gap: 40px 56px">
-<div style="flex: 1 1 420px; min-width: 0">
-<h2 style="font-size: 32px; line-height: 1.2; margin: 0 0 20px; font-weight: 700">The road to launch</h2>
-<ol style="list-style: none; margin: 0; padding: 0; border-left: 2px solid #12161C">
-<li style="padding: 0 0 22px 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; background: #12161C"></span><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">NOW</p><p style="font-size: 16px; line-height: 1.55; margin: 4px 0 0">Private testing. The scanner runs every trading day and checks itself before it publishes.</p></li>
-<li style="padding: 0 0 22px 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; background: #F6F6F3; border: 2px solid #12161C; box-sizing: border-box"></span><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">MID-DECEMBER</p><p style="font-size: 16px; line-height: 1.55; margin: 4px 0 0">A new, lighter layout becomes the main page. About 1,000 more tickers join the scan.</p></li>
-<li style="padding: 0 0 22px 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; background: #F2C14E; border: 2px solid #12161C; box-sizing: border-box"></span><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">FRI, DEC 25</p><p style="font-size: 16px; line-height: 1.55; margin: 4px 0 0">The scanner opens to everyone, with its testing notes, privacy and terms pages, and a corrections log.</p></li>
-<li style="padding: 0 0 0 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; background: #F6F6F3; border: 2px solid #12161C; box-sizing: border-box"></span><p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin: 0; color: #2456C7">MON, DEC 28</p><p style="font-size: 16px; line-height: 1.55; margin: 4px 0 0">First trading day with the scanner open.</p></li>
+<section class="sec" id="next"><div class="wrap two">
+<div>
+<h2>The road to launch</h2>
+<ol class="road" style="margin-top:20px">
+<li class="now"><p class="k">NOW</p><p>Private testing. The scanner runs every trading day and checks itself before it publishes.</p></li>
+<li><p class="k">MID-DECEMBER</p><p>A new, lighter layout becomes the main page. About 1,000 more tickers join the scan.</p></li>
+<li class="launch"><p class="k">FRI, DEC 25</p><p>The scanner opens to everyone, with its testing notes, privacy and terms pages, and a corrections log.</p></li>
+<li><p class="k">MON, DEC 28</p><p>First trading day with the scanner open.</p></li>
 </ol>
 </div>
-<div style="flex: 1 1 380px; min-width: 0">
-<h2 style="font-size: 32px; line-height: 1.2; margin: 0 0 20px; font-weight: 700">Coming later</h2>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="border: 2px dashed #12161C; padding: 20px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .06em; margin: 0; color: #4A5059">IN THE WORKS</p><h3 style="font-size: 20px; margin: 6px 0 6px">Commentary</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5059; margin: 0">Notes on the markets and on what the research is finding, written the same way: sources cited, claims checked.</p></div>
-<div style="border: 2px dashed #12161C; padding: 20px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .06em; margin: 0; color: #4A5059">IN THE WORKS</p><h3 style="font-size: 20px; margin: 6px 0 6px">Video projects and mini docs</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5059; margin: 0">Short documentaries and longer explainers on markets, money and the people behind them.</p></div>
+<div>
+<h2>Coming later</h2>
+<div class="later" style="margin-top:20px">
+<div><p class="k">IN THE WORKS</p><h3>Commentary</h3><p>Notes on the markets and on what the research is finding, written the same way: sources cited, claims checked.</p></div>
+<div><p class="k">IN THE WORKS</p><h3>Video projects and mini docs</h3><p>Short documentaries and longer explainers on markets, money and the people behind them.</p></div>
 </div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section style="border-top: 1px solid #D9DAD4">
-<div style="max-width: 1160px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start">
-<div style="flex: 1 1 420px; min-width: 0">
-<h2 style="font-size: 22px; margin: 0 0 10px">What is Due Diligence?</h2>
-<p style="font-size: 16px; line-height: 1.65; margin: 0 0 12px">An independent market research project. Every trading idea is written down before it is tested, tested on market data it has never seen, and reported plainly, including when it doesn't work.</p>
-<p style="font-size: 16px; line-height: 1.65; margin: 0">It is coded with AI assistance and built to an academic standard: sources are cited in APA style, and the numbers are checked automatically against their sources.</p>
+<section class="about"><div class="wrap">
+<div>
+<h2>What is Due Diligence?</h2>
+<p>An independent market research project. Every trading idea is written down before it is tested, tested on market data it has never seen, and reported plainly, including when it doesn't work.</p>
+<p>It is coded with AI assistance and built to an academic standard: sources are cited in APA style, and the numbers are checked automatically against their sources.</p>
 </div>
-<p style="flex: 1 1 300px; min-width: 0; font-size: 14px; line-height: 1.6; color: #4A5059; margin: 0; border: 2px solid #12161C; background: #FFFFFF; padding: 16px">Research and education only. Nothing here is investment advice, nothing is traded from the site, and trading can lose real money.</p>
-</div>
-</section>
+<p class="disc">Research and education only. Nothing here is investment advice, nothing is traded from the site, and trading can lose real money.</p>
+</div></section>
+</main>
 
-<footer style="border-top: 1px solid #D9DAD4; background: #ECECE7">
-<div style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; font-size: 14px; color: #4A5059; line-height: 1.6; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px">
-<p style="margin: 0"><b style="color: #12161C">Due Diligence</b> · duediligence.fyi · <a href="mailto:ihavealotofmoneyforthis@duediligence.fyi">ihavealotofmoneyforthis@duediligence.fyi</a></p>
-<p style="margin: 0">© 2026 Due Diligence</p>
-</div>
-</footer>
-</div>
+<footer><div class="wrap">
+<img src="assets/home/dd-logo.png" alt="Due Diligence" width="139" height="34" loading="lazy">
+<p><a href="mailto:ihavealotofmoneyforthis@duediligence.fyi">ihavealotofmoneyforthis@duediligence.fyi</a> · © 2026 Due Diligence</p>
+</div></footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('notify-btn'),box=document.getElementById('notify'),cp=document.getElementById('copy'),msg=document.getElementById('copied');
+  // mailto only works when the device has a mail app set up, so always show the address as well
+  btn.addEventListener('click',function(){box.hidden=false;});
+  cp.addEventListener('click',function(){
+    var a=document.getElementById('addr').textContent;
+    function done(){msg.textContent='Copied.';}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(a).then(done,function(){msg.textContent='Copy blocked by the browser: select the address above and copy it.';});}
+    else{var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Address selected: press Ctrl+C (Cmd+C on a Mac) to copy.';}
+  });
+})();
+</script>
 </body>
 </html>
