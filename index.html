@@ -57,6 +57,8 @@ h1{font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:18px 0
 .cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
 .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 24px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--blue-dk);color:#fff}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.alt:hover{background:#fff;color:var(--blue)}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .notify{margin-top:18px;background:var(--card);border:2px solid var(--ink);padding:14px 16px;max-width:520px;font-size:15px}
 .notify[hidden]{display:none}
@@ -164,13 +166,14 @@ footer p{margin:0}
 </div>
 <div class="cta">
 <a class="btn" id="notify-btn" href="mailto:hello@duediligence.fyi?subject=Tell%20me%20when%20the%20scanner%20opens">Email me when it opens</a>
+<a class="btn alt" href="scanner/">Open the scanner</a>
 </div>
 <div class="notify" id="notify" hidden>
 <p>If no email window opened, send a note to this address and we'll tell you when it opens:</p>
 <div class="addr"><code id="addr">hello@duediligence.fyi</code><button class="copy" type="button" id="copy">Copy address</button></div>
 <p class="small" id="copied" role="status" aria-live="polite"></p>
 </div>
-<p class="small">The scanner is password-protected while it's in testing.</p>
+<p class="small">The scanner is password-protected while it's in testing. Testers: use the password you were sent.</p>
 </div>
 <div class="shots">
 <figure class="desk"><img src="assets/home/card_closeup.jpg" width="1046" height="752" alt="A setup card: Costco weekly bearish AB=CD, triggered. Entry at the next open, Target 1 1,004.82, stop 1,123.00, zone 1,093.52 to 1,104.51, Target 2 934.63; weekly AB=CD setups reached Target 1 before the stop 14% of the time (618 of 4,308 past trades); a chart of the pattern"></figure>
