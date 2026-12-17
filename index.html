@@ -92,6 +92,28 @@ h1{font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:18px 0
 
 /* sections */
 .sec{padding-top:76px}
+/* 2026-12-16: beta sign-up */
+.beta{padding:56px 0 64px}
+.beta .box{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:28px 28px 24px;max-width:760px}
+.beta h2{margin:0 0 6px}
+.beta .intro{margin:0 0 22px;color:var(--mut);max-width:60ch}
+.beta label.f{display:block;font-weight:600;margin:0 0 6px}
+.beta input[type=email]{width:100%;max-width:420px;box-sizing:border-box;font:inherit;padding:12px 12px;border:2px solid var(--ink);background:#fff}
+.beta input[type=email]:focus-visible,.beta .opt input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.beta fieldset{border:0;padding:0;margin:20px 0 0}
+.beta legend{font-weight:600;padding:0;margin:0 0 8px}
+.beta legend small{font-weight:400;color:var(--mut)}
+.beta .opts{display:flex;flex-wrap:wrap;gap:8px}
+.beta .opt{position:relative}
+.beta .opt input{position:absolute;opacity:0;width:1px;height:1px}
+.beta .opt span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.beta .opt input:checked+span{border-color:var(--blue);background:#EAF0FC;color:var(--blue-dk);font-weight:600}
+.beta .send{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.beta .fine{font-size:14px;color:var(--mut);margin:16px 0 0;max-width:62ch}
+.beta .st{margin:14px 0 0;font-weight:600;min-height:1.6em}
+.beta .st.ok{color:#1F6E3A}.beta .st.err{color:#A3261B}
+.beta .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.beta .box{padding:22px 18px 18px;box-shadow:4px 4px 0 var(--ink)}}
 .sec h2{font-size:34px;line-height:1.2;margin:0 0 10px}
 .sec .intro{color:var(--mut);max-width:700px;margin:0 0 32px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:s}
@@ -165,13 +187,8 @@ footer p{margin:0}
 <p><b>What's a harmonic pattern?</b> A five-point zigzag (X-A-B-C-D) whose swings match set Fibonacci ratios. By the theory, price may turn where it completes. The scanner tests whether it really does.</p>
 </div>
 <div class="cta">
-<a class="btn" id="notify-btn" href="mailto:hello@duediligence.fyi?subject=Tell%20me%20when%20the%20scanner%20opens">Email me when it opens</a>
+<a class="btn" id="notify-btn" href="#beta">Join the beta</a>
 <a class="btn alt" href="scanner/">Open the scanner</a>
-</div>
-<div class="notify" id="notify" hidden>
-<p>If no email window opened, send a note to this address and we'll tell you when it opens:</p>
-<div class="addr"><code id="addr">hello@duediligence.fyi</code><button class="copy" type="button" id="copy">Copy address</button></div>
-<p class="small" id="copied" role="status" aria-live="polite"></p>
 </div>
 <p class="small">The scanner is password-protected while it's in testing. Testers: use the password you were sent.</p>
 </div>
@@ -179,6 +196,34 @@ footer p{margin:0}
 <figure class="desk"><img src="assets/home/card_closeup.jpg" width="1046" height="752" alt="A setup card: Costco weekly bearish AB=CD, triggered. Entry at the next open, Target 1 1,004.82, stop 1,123.00, zone 1,093.52 to 1,104.51, Target 2 934.63; weekly AB=CD setups reached Target 1 before the stop 14% of the time (618 of 4,308 past trades); a chart of the pattern"></figure>
 <figure class="phone"><img src="assets/home/today_phone.jpg" width="390" height="668" alt="The scanner on a phone"></figure>
 <p class="cap">A setup card from the private beta, Dec 6, 2026. Prices from Dec 4; not current.</p>
+</div>
+</div></section>
+
+<section class="beta" id="beta"><div class="wrap">
+<div class="box">
+<h2>Join the beta</h2>
+<p class="intro">Beta testers use the scanner before it opens on January 1 and tell us what's confusing or broken. Leave your email and we'll send you access.</p>
+<form id="beta-form" data-endpoint="" novalidate>
+<label class="f" for="b-email">Email</label>
+<input id="b-email" name="email" type="email" autocomplete="email" required aria-describedby="b-st">
+<fieldset><legend>Trading experience <small>(optional)</small></legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="experience" value="new"><span>New to trading</span></label>
+<label class="opt"><input type="radio" name="experience" value="some"><span>Some experience</span></label>
+<label class="opt"><input type="radio" name="experience" value="experienced"><span>Experienced</span></label>
+</div></fieldset>
+<fieldset><legend>What do you trade? <small>(optional, pick any)</small></legend>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="trades" value="stocks"><span>Stocks</span></label>
+<label class="opt"><input type="checkbox" name="trades" value="options"><span>Options</span></label>
+<label class="opt"><input type="checkbox" name="trades" value="etfs"><span>ETFs</span></label>
+<label class="opt"><input type="checkbox" name="trades" value="crypto"><span>Crypto</span></label>
+</div></fieldset>
+<div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<div class="send"><button class="btn" type="submit" id="b-go">Join the beta</button></div>
+<p class="st" id="b-st" role="status" aria-live="polite"></p>
+<p class="fine">We use your email only to send beta access and launch news, and we keep only what you enter here. To be removed, email <a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a>.</p>
+</form>
 </div>
 </div></section>
 
@@ -261,14 +306,27 @@ footer p{margin:0}
 
 <script>
 (function(){
-  var btn=document.getElementById('notify-btn'),box=document.getElementById('notify'),cp=document.getElementById('copy'),msg=document.getElementById('copied');
-  // mailto only works when the device has a mail app set up, so always show the address as well
-  btn.addEventListener('click',function(){box.hidden=false;});
-  cp.addEventListener('click',function(){
-    var a=document.getElementById('addr').textContent;
-    function done(){msg.textContent='Copied.';}
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(a).then(done,function(){msg.textContent='Copy blocked by the browser: select the address above and copy it.';});}
-    else{var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Address selected: press Ctrl+C (Cmd+C on a Mac) to copy.';}
+  var f=document.getElementById('beta-form'),st=document.getElementById('b-st'),go=document.getElementById('b-go'),em=document.getElementById('b-email');
+  var FALLBACK='Couldn\u2019t send right now. Email hello@duediligence.fyi and we\u2019ll add you.';
+  function say(t,k){st.textContent=t;st.className='st'+(k?' '+k:'');}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Please enter a valid email address.','err');em.setAttribute('aria-invalid','true');em.focus();return;}
+    em.removeAttribute('aria-invalid');
+    var url=f.getAttribute('data-endpoint');
+    if(!url){say(FALLBACK,'err');return;}
+    var ex=f.querySelector('input[name=experience]:checked');
+    var body={email:email,experience:ex?ex.value:'',trades:[].map.call(f.querySelectorAll('input[name=trades]:checked'),function(c){return c.value;}),website:f.website.value};
+    go.disabled=true;say('Sending\u2026');
+    fetch(url+'/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        if(x.ok&&x.j.ok){f.reset();say(x.j.again?'You\u2019re already on the list. We updated your answers.':'You\u2019re on the list. We\u2019ll email you when your beta access is ready.','ok');}
+        else{say((x.j&&x.j.error)||FALLBACK,'err');}
+      })
+      .catch(function(){say(FALLBACK,'err');})
+      .then(function(){go.disabled=false;});
   });
 })();
 </script>
