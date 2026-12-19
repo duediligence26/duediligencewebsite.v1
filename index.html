@@ -113,6 +113,13 @@ h1{font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:18px 0
 .beta .st{margin:14px 0 0;font-weight:600;min-height:1.6em}
 .beta .st.ok{color:#1F6E3A}.beta .st.err{color:#A3261B}
 .beta .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* 2026-12-19: request a ticker */
+.req{padding-top:0}
+.req .row{display:flex;flex-wrap:wrap;gap:14px 20px}.req .row>div{flex:1 1 220px;min-width:0}
+.req input[type=text],.req input[type=email]{width:100%;max-width:420px;box-sizing:border-box;font:inherit;padding:12px 12px;border:2px solid var(--ink);background:#fff}
+.req input[type=text]{text-transform:uppercase;font-family:'IBM Plex Mono',monospace}
+.req input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.req label small{font-weight:400;color:var(--mut)}
 @media (max-width:640px){.beta .box{padding:22px 18px 18px;box-shadow:4px 4px 0 var(--ink)}}
 .sec h2{font-size:34px;line-height:1.2;margin:0 0 10px}
 .sec .intro{color:var(--mut);max-width:700px;margin:0 0 32px}
@@ -227,6 +234,25 @@ footer p{margin:0}
 </div>
 </div></section>
 
+<section class="beta req" id="request"><div class="wrap">
+<div class="box">
+<h2>Missing a ticker?</h2>
+<p class="intro">The scanner covers 3,500 US stocks, ETFs and a few cryptocurrencies. Tell us what you'd like added and we'll consider it for the next round of additions.</p>
+<form id="req-form" data-endpoint="https://dd-beta-signup.zacharylindelof.workers.dev" novalidate>
+<div class="row">
+<div><label class="f" for="r-ticker">Ticker</label>
+<input id="r-ticker" name="ticker" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="e.g. PLTR" required aria-describedby="r-st"></div>
+<div><label class="f" for="r-email">Email <small>(optional, to hear when it's added)</small></label>
+<input id="r-email" name="email" type="email" autocomplete="email"></div>
+</div>
+<div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<div class="send"><button class="btn alt" type="submit" id="r-go">Request it</button></div>
+<p class="st" id="r-st" role="status" aria-live="polite"></p>
+<p class="fine">We keep the ticker, how many people asked for it, and your email only if you leave one. New names are added in rounds and need at least 5 years of trading history. See our <a href="privacy.html">privacy page</a>.</p>
+</form>
+</div>
+</div></section>
+
 <section class="band" id="scanner"><div class="wrap">
 <h2>What the scanner does</h2>
 <p class="intro">Harmonic patterns are price shapes built from Fibonacci ratios. The scanner finds them, then gives you the plan and the history behind each one.</p>
@@ -301,7 +327,7 @@ footer p{margin:0}
 
 <footer><div class="wrap">
 <img src="assets/home/dd-logo.png" alt="Due Diligence" width="139" height="34" loading="lazy">
-<p><a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · © 2026 Lindelof Limited</p>
+<p><a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a> · <a href="how-we-test.html">How we test</a> · <a href="corrections.html">Corrections</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · © 2026 Lindelof Limited</p>
 </div></footer>
 
 <script>
@@ -323,6 +349,37 @@ footer p{margin:0}
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
       .then(function(x){
         if(x.ok&&x.j.ok){f.reset();say(x.j.again?'You\u2019re already on the list. We updated your answers.':'You\u2019re on the list. We\u2019ll email you when your beta access is ready.','ok');}
+        else{say((x.j&&x.j.error)||FALLBACK,'err');}
+      })
+      .catch(function(){say(FALLBACK,'err');})
+      .then(function(){go.disabled=false;});
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('req-form');if(!f)return;
+  var st=document.getElementById('r-st'),go=document.getElementById('r-go'),tk=document.getElementById('r-ticker'),em=document.getElementById('r-email');
+  var FALLBACK='Couldn\u2019t send right now. Email hello@duediligence.fyi with the ticker.';
+  var have=null;fetch('assets/tickers.json').then(function(r){return r.json();}).then(function(a){have={};a.forEach(function(t){have[t]=1;});}).catch(function(){});
+  function norm(t){return t.trim().toUpperCase().replace(/^\$/,'').replace(/\./g,'-');}
+  function covered(t){if(!have)return null;var n=norm(t);if(have[n])return n;if(have[n+'-USD'])return n+'-USD';return null;}
+  function say(t,k){st.textContent=t;st.className='st'+(k?' '+k:'');}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=tk.value.trim().toUpperCase().replace(/^\$/,'');
+    if(!/^[A-Z0-9][A-Z0-9.\-^=]{0,11}$/.test(t)){say('Please enter a ticker symbol, like PLTR or BRK.B.','err');tk.setAttribute('aria-invalid','true');tk.focus();return;}
+    tk.removeAttribute('aria-invalid');
+    var c=covered(t);
+    if(c){say(c+' is already on the scanner. Open the scanner and search for it.','ok');return;}
+    var email=em.value.trim();
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Please enter a valid email address, or leave it blank.','err');em.focus();return;}
+    var url=f.getAttribute('data-endpoint');if(!url){say(FALLBACK,'err');return;}
+    go.disabled=true;say('Sending\u2026');
+    fetch(url+'/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticker:t,email:email,website:f.website.value})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        if(x.ok&&x.j.ok){f.reset();say('Thanks. '+t+' is on the request list'+(x.j.count>1?' ('+x.j.count+' requests so far)':'')+'.','ok');}
         else{say((x.j&&x.j.error)||FALLBACK,'err');}
       })
       .catch(function(){say(FALLBACK,'err');})

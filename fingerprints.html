@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule fingerprints · Due Diligence</title>
+<meta name="description" content="SHA-256 fingerprints of every frozen scanner rule block.">
+<meta name="theme-color" content="#38383A">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/home/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/home/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F6F3;--card:#FFFFFF;--ink:#15171B;--mut:#4A5059;--line:#D9DAD4;--char:#38383A;--char-tx:#D5D6DA;--blue:#2456C7;--blue-dk:#1D3F94;--sky:#1DB5F5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+a{color:var(--blue)}a:hover{color:var(--blue-dk)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:Poppins,'IBM Plex Sans',sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.brand img{display:block;height:44px;width:auto}
+.nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0;display:inline-block}
+.nav a:hover{color:var(--blue)}
+.nav .login{color:var(--blue)}
+
+/* hero */
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero-copy{flex:1 1 420px;min-width:0}
+.hs-logo{display:block;width:210px;margin:0 0 20px}
+.opens{font-family:Poppins,sans-serif;font-weight:600;font-size:20px;margin:0 0 6px;color:var(--ink)}
+.loop{position:relative;display:inline-block;padding:0 .35em;white-space:nowrap}
+.loop svg{position:absolute;left:-6%;top:-38%;width:112%;height:176%;overflow:visible;pointer-events:none}
+.loop path{fill:none;stroke:var(--sky);stroke-width:5;stroke-linecap:round}
+h1{font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:18px 0 18px}
+.lede{font-size:19px;color:var(--mut);margin:0 0 28px;max-width:530px}
+.what{display:flex;gap:14px;align-items:center;margin:0 0 26px;max-width:540px;background:var(--card);border:1px solid var(--line);padding:12px 14px}
+.what svg{flex:none;width:96px;height:auto}
+.what p{margin:0;font-size:15px;line-height:1.5;color:var(--mut)}.what b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 24px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--blue-dk);color:#fff}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.alt:hover{background:#fff;color:var(--blue)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.notify{margin-top:18px;background:var(--card);border:2px solid var(--ink);padding:14px 16px;max-width:520px;font-size:15px}
+.notify[hidden]{display:none}
+.notify p{margin:0 0 8px}
+.addr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.addr code{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#EEF0F4;padding:6px 8px;word-break:break-all}
+.copy{font:600 14px 'IBM Plex Sans',sans-serif;background:#fff;border:2px solid var(--ink);padding:6px 12px;cursor:pointer;min-height:36px}
+.small{font-size:14px;color:var(--mut);margin:14px 0 0}
+.shots{flex:1.25 1 480px;min-width:0;position:relative;padding:0 40px 60px 0}
+.shots .desk{margin:0;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--char);background:#fff}
+.shots .desk img,.shots .phone img{display:block;width:100%}
+.shots .phone{margin:0;position:absolute;right:0;bottom:0;width:34%;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--char);border-radius:14px;overflow:hidden;background:#fff}
+.shots .cap{position:absolute;left:0;bottom:8px;max-width:58%;margin:0;font:500 12px/1.4 'IBM Plex Mono',monospace;color:var(--mut)}
+
+/* dark band */
+.band{background:var(--char);color:#fff}
+.band .wrap{padding-top:68px;padding-bottom:72px}
+.band h2{font-size:34px;line-height:1.2;margin:0 0 10px}
+.band .intro{color:var(--char-tx);max-width:680px;margin:0 0 40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 32px;margin:0;padding:0;list-style:none}
+.facts li{border-top:3px solid var(--sky);padding-top:16px}
+.facts b{display:block;font:600 28px/1.2 'IBM Plex Mono',monospace;color:#fff;white-space:nowrap}
+.facts span{display:block;color:var(--char-tx);font-size:16px;line-height:1.55;margin-top:8px}
+.split{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center;margin-top:60px}
+.split figure{flex:1.3 1 440px;min-width:0;margin:0;border:2px solid #fff;box-shadow:8px 8px 0 var(--sky);background:#fff}
+.split figure img{display:block;width:100%}
+.split .txt{flex:1 1 300px;min-width:0}
+.split h3{font-size:22px;margin:0 0 12px}
+.split p{color:var(--char-tx);font-size:16px;margin:0 0 14px}
+.split .cap{font:500 12px 'IBM Plex Mono',monospace;color:#B9BBC1;margin-top:18px}
+
+/* sections */
+.sec{padding-top:76px}
+/* 2026-12-16: beta sign-up */
+.beta{padding:56px 0 64px}
+.beta .box{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:28px 28px 24px;max-width:760px}
+.beta h2{margin:0 0 6px}
+.beta .intro{margin:0 0 22px;color:var(--mut);max-width:60ch}
+.beta label.f{display:block;font-weight:600;margin:0 0 6px}
+.beta input[type=email]{width:100%;max-width:420px;box-sizing:border-box;font:inherit;padding:12px 12px;border:2px solid var(--ink);background:#fff}
+.beta input[type=email]:focus-visible,.beta .opt input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.beta fieldset{border:0;padding:0;margin:20px 0 0}
+.beta legend{font-weight:600;padding:0;margin:0 0 8px}
+.beta legend small{font-weight:400;color:var(--mut)}
+.beta .opts{display:flex;flex-wrap:wrap;gap:8px}
+.beta .opt{position:relative}
+.beta .opt input{position:absolute;opacity:0;width:1px;height:1px}
+.beta .opt span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.beta .opt input:checked+span{border-color:var(--blue);background:#EAF0FC;color:var(--blue-dk);font-weight:600}
+.beta .send{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.beta .fine{font-size:14px;color:var(--mut);margin:16px 0 0;max-width:62ch}
+.beta .st{margin:14px 0 0;font-weight:600;min-height:1.6em}
+.beta .st.ok{color:#1F6E3A}.beta .st.err{color:#A3261B}
+.beta .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.beta .box{padding:22px 18px 18px;box-shadow:4px 4px 0 var(--ink)}}
+.sec h2{font-size:34px;line-height:1.2;margin:0 0 10px}
+.sec .intro{color:var(--mut);max-width:700px;margin:0 0 32px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:s}
+.steps li{background:var(--card);border:2px solid var(--ink);padding:20px}
+.steps .k{font:600 13px 'IBM Plex Mono',monospace;color:var(--blue);margin:0}
+.steps h3{font-size:18px;margin:8px 0 8px;line-height:1.3}
+.steps p{font-size:15px;color:var(--mut);margin:0;line-height:1.55}
+.steps .verdict{border-color:var(--ink);background:var(--char);color:#fff}
+.steps .verdict p{color:var(--char-tx)}.steps .verdict .k{color:var(--sky)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#EEF1F6;border:2px solid var(--ink)}
+.vid h3{font-size:17px;margin:12px 0 2px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;letter-spacing:0}
+.vid p{font-size:14px;color:var(--mut);margin:0}
+.more{margin:20px 0 0;font-size:15px;color:var(--mut)}
+.two{display:flex;flex-wrap:wrap;gap:40px 56px;padding-bottom:84px}
+.two>div{flex:1 1 400px;min-width:0}
+.road{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.road li{padding:0 0 22px 22px;position:relative}
+.road li:last-child{padding-bottom:0}
+.road li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--paper);border:2px solid var(--ink);box-sizing:border-box}
+.road li.now::before{background:var(--ink)}
+.road li.launch::before{background:var(--sky)}
+.road .k{font:600 13px 'IBM Plex Mono',monospace;color:var(--blue);margin:0}
+.road p{margin:4px 0 0;font-size:16px;line-height:1.55}
+.later{display:flex;flex-direction:column;gap:16px}
+.later div{border:2px dashed var(--ink);padding:20px}
+.later .k{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mut);margin:0}
+.later h3{font-size:19px;margin:6px 0 6px}
+.later p{font-size:15px;color:var(--mut);margin:0;line-height:1.55}
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;padding-top:48px;padding-bottom:48px;align-items:flex-start}
+.about div{flex:1 1 420px;min-width:0}
+.about h2{font-size:22px;margin:0 0 10px}
+.about p{font-size:16px;line-height:1.65;margin:0 0 12px}
+.about .disc{flex:1 1 300px;font-size:14px;color:var(--mut);border:2px solid var(--ink);background:var(--card);padding:16px;margin:0}
+footer{background:var(--char);color:var(--char-tx);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px}
+footer img{height:34px;width:auto;display:block}
+footer a{color:#fff}
+footer p{margin:0}
+@media (max-width:640px){
+ .shots{padding:0}.shots .phone{display:none}.shots .cap{position:static;max-width:none;margin-top:12px}
+ .nav{gap:0 16px;font-size:14px}
+ .hs-logo{width:170px}
+ .band h2,.sec h2{font-size:28px}
+}
+
+.legal{max-width:760px;padding:40px 0 70px}.legal h1{font-size:34px;margin:0 0 6px}.legal .eff{color:var(--mut);margin:0 0 26px}
+.legal h2{font-size:21px;margin:34px 0 8px}.legal p,.legal li{max-width:68ch}.legal ul{padding-left:20px}.legal li{margin:0 0 6px}
+.draft{background:#FFF0D6;border:2px solid var(--ink);padding:12px 16px;margin:0 0 26px;font-size:15px}
+.ph{background:#FFF0D6;padding:0 4px;font-weight:600}
+.legal table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}.legal td,.legal th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+
+.legal{max-width:820px;padding-left:24px;padding-right:24px}
+@media (max-width:640px){.legal{padding-left:18px;padding-right:18px}.legal h1{font-size:30px}
+ .ctbl tr:first-child{display:none}.ctbl tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+ .ctbl td{display:block;border:0;padding:2px 0}.ctbl td.n,.ctbl td.pg{display:inline-block;margin-right:10px;color:var(--mut);font-size:14px}
+ .ctbl td.fx::before{content:"Fixed: ";font-weight:600;color:var(--ink)}}
+.lead{font-size:19px;color:var(--ink);max-width:68ch}
+.tnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 28px;font-size:15px}
+.tnav a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+.gate{list-style:none;padding:0;margin:10px 0}.gate li{border-left:3px solid var(--sky);padding:2px 0 2px 12px;margin:0 0 8px}
+.tbl{overflow-x:auto}
+.legal td.n{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.hash{font:500 13px 'IBM Plex Mono',monospace;word-break:break-all}
+.verdict{display:inline-block;font:600 12px 'IBM Plex Mono',monospace;border:1.5px solid var(--ink);padding:1px 6px;white-space:nowrap}
+.note{background:var(--card);border:2px solid var(--ink);padding:14px 16px;margin:18px 0;font-size:15px;max-width:68ch}
+.legal pre{background:var(--card);border:1px solid var(--line);padding:12px;overflow-x:auto;font-size:13px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><picture><source srcset="assets/home/dd-logo.webp" type="image/webp"><img src="assets/home/dd-logo.png" alt="Due Diligence home" width="197" height="48"></picture></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="how-we-test.html">How we test</a><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</div></header>
+<main class="wrap legal" id="main">
+<h1>Rule fingerprints</h1>
+<nav class="tnav" aria-label="How we work"><a href="how-we-test.html">How we test</a><a href="corrections.html">Corrections</a><a href="fingerprints.html" aria-current="page">Rule fingerprints</a></nav>
+<p class="lead">A fingerprint is a 64-character code computed from a piece of text. Change one character of the text and
+the code changes completely. Publishing the fingerprint of each frozen rule block lets anyone check, later, that the
+rules we report are the rules we froze.</p>
+
+<h2>The frozen rule blocks</h2>
+<p>Each row is one block of the scanner's rules file, fingerprinted exactly as it was first saved. The date and code are
+the saved version (commit) it first appeared in.</p>
+<div class="tbl"><table>
+<tr><th>Block</th><th>Frozen (UTC), version</th><th>SHA-256 fingerprint</th><th>Since then</th></tr>
+<tr><td>v1 backtest grid<br><span class='small'>The first backtest: six swing settings, the years, the random baselines and the pass rule</span></td><td class='n'>2026-11-12<br>73a0f71</td><td class='hash'>077ac0cbaa77e271104e9508e01cd2512e3af0f535afe8b6fb71ccc53b56c7e4</td><td>Results or notes added below it; rule text unchanged</td></tr><tr><td>Amendment 2<br><span class='small'>Targets for wide-zone patterns, measured from the turn bar</span></td><td class='n'>2026-11-12<br>3fcae51</td><td class='hash'>034682a2e63b509b1bf5a4451e0b008eae9a87956c49177e04cbb912c0f5a146</td><td>Unchanged since frozen</td></tr><tr><td>Amendment 3<br><span class='small'>Overlap test with the Algo Succession sell-off signal</span></td><td class='n'>2026-11-12<br>3fcae51</td><td class='hash'>cba294f80fc4c4cb0fe1a3e3d7dd7170e9cd6e46aa1d48740bf93825b98e1953</td><td>Unchanged since frozen</td></tr><tr><td>Amendment 4<br><span class='small'>backtest with audit fixes 5–8</span></td><td class='n'>2026-11-12<br>3660fbf</td><td class='hash'>1084621c489f41974f4d8b1f1dd1172f086496c4b0f4247a00015ce731a0500f</td><td>Results or notes added below it; rule text unchanged</td></tr><tr><td>Amendment 5<br><span class='small'>X-study P1 activation entry and P2 Dagger Shark map</span></td><td class='n'>2026-11-13<br>bb45eb0</td><td class='hash'>2cc6ebab8539bd0094a0baf90e1bb21539f0be316d86a19d2ef50e9a51a242e2</td><td>Results or notes added below it; rule text unchanged</td></tr><tr><td>Amendment 6<br><span class='small'>Carney-style PRZ cluster, T-bar completion, final states</span></td><td class='n'>2026-11-13<br>0d0a742</td><td class='hash'>f4dae733b052ecab1e12b66ee559468cf19b6d0b700b42c0f6053993c9284be2</td><td>Results or notes added below it; rule text unchanged</td></tr><tr><td>Amendment 7<br><span class='small'>Cypher (own pattern) and P3 White Swan / Black Swan</span></td><td class='n'>2026-11-13<br>3771e06</td><td class='hash'>ba9e10385ec500e9c7e666a9d3b9026fc5525811771440fcff6c5e4ba737770a</td><td>Results or notes added below it; rule text unchanged</td></tr><tr><td>Amendment 8<br><span class='small'>CoS accuracy-review fixes</span></td><td class='n'>2026-11-13<br>11c6d62</td><td class='hash'>09dad1615ec26137a6072cfc7854d23ac0374db6b8a22d09876e18bfe7e5501d</td><td>Results or notes added below it; rule text unchanged</td></tr><tr><td>Amendment 9<br><span class='small'>Unseen-ticker replication of the A8 NO EDGE finding</span></td><td class='n'>2026-11-19<br>2dd0c07</td><td class='hash'>7da230bd98282f5ce6e81e368a8915a22b63e659a247f45fc96ebdeaec98b58f</td><td>Unchanged since frozen</td></tr><tr><td>Amendment 10<br><span class='small'>Best Odds EV math and a shared exit basis (display / tracking only)</span></td><td class='n'>2026-11-19<br>452fa53</td><td class='hash'>10a28ca0e4aab32df8c0cf4fcb7ba524ad30ebd939dbbb741b6ef2018a0c205d</td><td>Unchanged since frozen</td></tr><tr><td>Amendment 11<br><span class='small'>Unseen-ticker replication on the 496 names added 2026-11-19 and 2026-11-21</span></td><td class='n'>2026-11-22<br>923f933</td><td class='hash'>631e9051baf224faad3a80f2a1b564cac1f54f38591bb1449fddd2351593078c</td><td>Unchanged since frozen</td></tr><tr><td>Amendment 12<br><span class='small'>EV future legs, 100,000 simulations, closer-to-the-book grid</span></td><td class='n'>2026-11-24<br>3796480</td><td class='hash'>619f9d7de2a2a402db04769723933aa5ec6f340c320a05cdc347cd39ead1b7bc</td><td>Unchanged since frozen</td></tr><tr><td>Amendment 14<br><span class='small'>Replication on the 1,000 round-6 names</span></td><td class='n'>2026-11-26<br>deb3d67</td><td class='hash'>07e6a927dce0324266b2615c6dad9eb8340e88e134c2186fd6105446c7bb10c9</td><td>Unchanged since frozen</td></tr>
+</table></div>
+<p class="small">Amendment 13 is reserved for a test that hasn't been written. Blocks that only change how the page shows
+things, and records that track paper trades, are in the same file but aren't trading-rule tests, so they aren't listed.</p>
+
+<h2>How to check one</h2>
+<p>Ask us for the text of any block (<a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a>). Save it exactly
+as sent, as a UTF-8 text file ending in one newline, and run:</p>
+<pre>sha256sum block.md          (Linux)
+shasum -a 256 block.md      (Mac)
+Get-FileHash block.md       (Windows PowerShell)</pre>
+<p>The result must equal the fingerprint above.</p>
+
+<h2>What this does and doesn't prove</h2>
+<p>From the day this page was published (December 19, 2026), any change to a listed block would no longer match its
+fingerprint. The dates before that come from our own private version history, so they show what we recorded, not an
+independent timestamp. New blocks will be added here the day they are frozen, before their results exist.</p>
+
+</main>
+<footer><div class="wrap">
+<img src="assets/home/dd-logo.png" alt="Due Diligence" width="139" height="34" loading="lazy">
+<p><a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a> · <a href="how-we-test.html">How we test</a> · <a href="corrections.html">Corrections</a> · <a href="fingerprints.html">Rule fingerprints</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · © 2026 Lindelof Limited</p>
+</div></footer>
+</body>
+</html>
