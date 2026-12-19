@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrections · Due Diligence</title>
+<meta name="description" content="Every error that reached a Due Diligence page, and what we changed.">
+<meta name="theme-color" content="#38383A">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/home/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/home/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F6F3;--card:#FFFFFF;--ink:#15171B;--mut:#4A5059;--line:#D9DAD4;--char:#38383A;--char-tx:#D5D6DA;--blue:#2456C7;--blue-dk:#1D3F94;--sky:#1DB5F5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+a{color:var(--blue)}a:hover{color:var(--blue-dk)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:Poppins,'IBM Plex Sans',sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.brand img{display:block;height:44px;width:auto}
+.nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0;display:inline-block}
+.nav a:hover{color:var(--blue)}
+.nav .login{color:var(--blue)}
+
+/* hero */
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero-copy{flex:1 1 420px;min-width:0}
+.hs-logo{display:block;width:210px;margin:0 0 20px}
+.opens{font-family:Poppins,sans-serif;font-weight:600;font-size:20px;margin:0 0 6px;color:var(--ink)}
+.loop{position:relative;display:inline-block;padding:0 .35em;white-space:nowrap}
+.loop svg{position:absolute;left:-6%;top:-38%;width:112%;height:176%;overflow:visible;pointer-events:none}
+.loop path{fill:none;stroke:var(--sky);stroke-width:5;stroke-linecap:round}
+h1{font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:18px 0 18px}
+.lede{font-size:19px;color:var(--mut);margin:0 0 28px;max-width:530px}
+.what{display:flex;gap:14px;align-items:center;margin:0 0 26px;max-width:540px;background:var(--card);border:1px solid var(--line);padding:12px 14px}
+.what svg{flex:none;width:96px;height:auto}
+.what p{margin:0;font-size:15px;line-height:1.5;color:var(--mut)}.what b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 24px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--blue-dk);color:#fff}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.alt:hover{background:#fff;color:var(--blue)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.notify{margin-top:18px;background:var(--card);border:2px solid var(--ink);padding:14px 16px;max-width:520px;font-size:15px}
+.notify[hidden]{display:none}
+.notify p{margin:0 0 8px}
+.addr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.addr code{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#EEF0F4;padding:6px 8px;word-break:break-all}
+.copy{font:600 14px 'IBM Plex Sans',sans-serif;background:#fff;border:2px solid var(--ink);padding:6px 12px;cursor:pointer;min-height:36px}
+.small{font-size:14px;color:var(--mut);margin:14px 0 0}
+.shots{flex:1.25 1 480px;min-width:0;position:relative;padding:0 40px 60px 0}
+.shots .desk{margin:0;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--char);background:#fff}
+.shots .desk img,.shots .phone img{display:block;width:100%}
+.shots .phone{margin:0;position:absolute;right:0;bottom:0;width:34%;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--char);border-radius:14px;overflow:hidden;background:#fff}
+.shots .cap{position:absolute;left:0;bottom:8px;max-width:58%;margin:0;font:500 12px/1.4 'IBM Plex Mono',monospace;color:var(--mut)}
+
+/* dark band */
+.band{background:var(--char);color:#fff}
+.band .wrap{padding-top:68px;padding-bottom:72px}
+.band h2{font-size:34px;line-height:1.2;margin:0 0 10px}
+.band .intro{color:var(--char-tx);max-width:680px;margin:0 0 40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 32px;margin:0;padding:0;list-style:none}
+.facts li{border-top:3px solid var(--sky);padding-top:16px}
+.facts b{display:block;font:600 28px/1.2 'IBM Plex Mono',monospace;color:#fff;white-space:nowrap}
+.facts span{display:block;color:var(--char-tx);font-size:16px;line-height:1.55;margin-top:8px}
+.split{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center;margin-top:60px}
+.split figure{flex:1.3 1 440px;min-width:0;margin:0;border:2px solid #fff;box-shadow:8px 8px 0 var(--sky);background:#fff}
+.split figure img{display:block;width:100%}
+.split .txt{flex:1 1 300px;min-width:0}
+.split h3{font-size:22px;margin:0 0 12px}
+.split p{color:var(--char-tx);font-size:16px;margin:0 0 14px}
+.split .cap{font:500 12px 'IBM Plex Mono',monospace;color:#B9BBC1;margin-top:18px}
+
+/* sections */
+.sec{padding-top:76px}
+/* 2026-12-16: beta sign-up */
+.beta{padding:56px 0 64px}
+.beta .box{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:28px 28px 24px;max-width:760px}
+.beta h2{margin:0 0 6px}
+.beta .intro{margin:0 0 22px;color:var(--mut);max-width:60ch}
+.beta label.f{display:block;font-weight:600;margin:0 0 6px}
+.beta input[type=email]{width:100%;max-width:420px;box-sizing:border-box;font:inherit;padding:12px 12px;border:2px solid var(--ink);background:#fff}
+.beta input[type=email]:focus-visible,.beta .opt input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.beta fieldset{border:0;padding:0;margin:20px 0 0}
+.beta legend{font-weight:600;padding:0;margin:0 0 8px}
+.beta legend small{font-weight:400;color:var(--mut)}
+.beta .opts{display:flex;flex-wrap:wrap;gap:8px}
+.beta .opt{position:relative}
+.beta .opt input{position:absolute;opacity:0;width:1px;height:1px}
+.beta .opt span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.beta .opt input:checked+span{border-color:var(--blue);background:#EAF0FC;color:var(--blue-dk);font-weight:600}
+.beta .send{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.beta .fine{font-size:14px;color:var(--mut);margin:16px 0 0;max-width:62ch}
+.beta .st{margin:14px 0 0;font-weight:600;min-height:1.6em}
+.beta .st.ok{color:#1F6E3A}.beta .st.err{color:#A3261B}
+.beta .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.beta .box{padding:22px 18px 18px;box-shadow:4px 4px 0 var(--ink)}}
+.sec h2{font-size:34px;line-height:1.2;margin:0 0 10px}
+.sec .intro{color:var(--mut);max-width:700px;margin:0 0 32px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:s}
+.steps li{background:var(--card);border:2px solid var(--ink);padding:20px}
+.steps .k{font:600 13px 'IBM Plex Mono',monospace;color:var(--blue);margin:0}
+.steps h3{font-size:18px;margin:8px 0 8px;line-height:1.3}
+.steps p{font-size:15px;color:var(--mut);margin:0;line-height:1.55}
+.steps .verdict{border-color:var(--ink);background:var(--char);color:#fff}
+.steps .verdict p{color:var(--char-tx)}.steps .verdict .k{color:var(--sky)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#EEF1F6;border:2px solid var(--ink)}
+.vid h3{font-size:17px;margin:12px 0 2px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;letter-spacing:0}
+.vid p{font-size:14px;color:var(--mut);margin:0}
+.more{margin:20px 0 0;font-size:15px;color:var(--mut)}
+.two{display:flex;flex-wrap:wrap;gap:40px 56px;padding-bottom:84px}
+.two>div{flex:1 1 400px;min-width:0}
+.road{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.road li{padding:0 0 22px 22px;position:relative}
+.road li:last-child{padding-bottom:0}
+.road li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--paper);border:2px solid var(--ink);box-sizing:border-box}
+.road li.now::before{background:var(--ink)}
+.road li.launch::before{background:var(--sky)}
+.road .k{font:600 13px 'IBM Plex Mono',monospace;color:var(--blue);margin:0}
+.road p{margin:4px 0 0;font-size:16px;line-height:1.55}
+.later{display:flex;flex-direction:column;gap:16px}
+.later div{border:2px dashed var(--ink);padding:20px}
+.later .k{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mut);margin:0}
+.later h3{font-size:19px;margin:6px 0 6px}
+.later p{font-size:15px;color:var(--mut);margin:0;line-height:1.55}
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;padding-top:48px;padding-bottom:48px;align-items:flex-start}
+.about div{flex:1 1 420px;min-width:0}
+.about h2{font-size:22px;margin:0 0 10px}
+.about p{font-size:16px;line-height:1.65;margin:0 0 12px}
+.about .disc{flex:1 1 300px;font-size:14px;color:var(--mut);border:2px solid var(--ink);background:var(--card);padding:16px;margin:0}
+footer{background:var(--char);color:var(--char-tx);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px}
+footer img{height:34px;width:auto;display:block}
+footer a{color:#fff}
+footer p{margin:0}
+@media (max-width:640px){
+ .shots{padding:0}.shots .phone{display:none}.shots .cap{position:static;max-width:none;margin-top:12px}
+ .nav{gap:0 16px;font-size:14px}
+ .hs-logo{width:170px}
+ .band h2,.sec h2{font-size:28px}
+}
+
+.legal{max-width:760px;padding:40px 0 70px}.legal h1{font-size:34px;margin:0 0 6px}.legal .eff{color:var(--mut);margin:0 0 26px}
+.legal h2{font-size:21px;margin:34px 0 8px}.legal p,.legal li{max-width:68ch}.legal ul{padding-left:20px}.legal li{margin:0 0 6px}
+.draft{background:#FFF0D6;border:2px solid var(--ink);padding:12px 16px;margin:0 0 26px;font-size:15px}
+.ph{background:#FFF0D6;padding:0 4px;font-weight:600}
+.legal table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}.legal td,.legal th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+
+.legal{max-width:820px;padding-left:24px;padding-right:24px}
+@media (max-width:640px){.legal{padding-left:18px;padding-right:18px}.legal h1{font-size:30px}
+ .ctbl tr:first-child{display:none}.ctbl tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+ .ctbl td{display:block;border:0;padding:2px 0}.ctbl td.n,.ctbl td.pg{display:inline-block;margin-right:10px;color:var(--mut);font-size:14px}
+ .ctbl td.fx::before{content:"Fixed: ";font-weight:600;color:var(--ink)}}
+.lead{font-size:19px;color:var(--ink);max-width:68ch}
+.tnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 28px;font-size:15px}
+.tnav a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+.gate{list-style:none;padding:0;margin:10px 0}.gate li{border-left:3px solid var(--sky);padding:2px 0 2px 12px;margin:0 0 8px}
+.tbl{overflow-x:auto}
+.legal td.n{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.hash{font:500 13px 'IBM Plex Mono',monospace;word-break:break-all}
+.verdict{display:inline-block;font:600 12px 'IBM Plex Mono',monospace;border:1.5px solid var(--ink);padding:1px 6px;white-space:nowrap}
+.note{background:var(--card);border:2px solid var(--ink);padding:14px 16px;margin:18px 0;font-size:15px;max-width:68ch}
+.legal pre{background:var(--card);border:1px solid var(--line);padding:12px;overflow-x:auto;font-size:13px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><picture><source srcset="assets/home/dd-logo.webp" type="image/webp"><img src="assets/home/dd-logo.png" alt="Due Diligence home" width="197" height="48"></picture></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="how-we-test.html">How we test</a><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</div></header>
+<main class="wrap legal" id="main">
+<h1>Corrections</h1>
+<nav class="tnav" aria-label="How we work"><a href="how-we-test.html">How we test</a><a href="corrections.html" aria-current="page">Corrections</a><a href="fingerprints.html">Rule fingerprints</a></nav>
+<p class="lead">Every error we know of that reached a live page, newest first: what was wrong, and what we changed so it
+doesn't happen again. Errors caught by our checks before publishing aren't listed, because they never reached anyone.</p>
+<p class="small">28 corrections since we started this log on November 22, 2026. Last updated
+December 19, 2026. Spotted something wrong? Email <a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a>.</p>
+<div class="tbl"><table class="ctbl">
+<tr><th>Date</th><th>Page</th><th>What was wrong</th><th>What we changed</th></tr>
+<tr><td class='n'>2026-12-18</td><td class='pg'>Scanner</td><td>An OXY weekly setup showed as &quot;inside the zone&quot; and &quot;confirms at the weekly close&quot; all week. Under the rules it was too young to trigger (it needed 30 weeks from its start and was 24), so touching its zone could only cancel it, which is what happened.</td><td class='fx'>Cards now say when a setup can&#x27;t complete yet, and say &quot;will cancel, not trigger&quot; after an early touch. Setups that leave the list say which rule removed them.</td></tr><tr><td class='n'>2026-12-11</td><td class='pg'>Scanner</td><td>FMB&#x27;s last price was 1 cent off (48.87 instead of the official 48.88) from Friday evening to Monday. A few non-live rows had the same timing issue: their closes were read before the official closing prices settled.</td><td class='fx'>The closing-price re-check waits for official closes, and practice runs list every row that changed.</td></tr><tr><td class='n'>2026-12-08</td><td class='pg'>Scanner</td><td>Tuesday&#x27;s after-close scan was skipped because a late Monday rerun had been counted as Tuesday&#x27;s. The 3:30 PM preview page stayed up as the latest page until 8:42 PM.</td><td class='fx'>A scan now counts for the trading day it scanned, not the day it ran.</td></tr><tr><td class='n'>2026-12-04</td><td class='pg'>Scanner</td><td>AES, taken private on Dec 2, stayed on the list as a live setup on the Dec 3 and Dec 4 pages, showing its last trading price.</td><td class='fx'>The validator now removes live setups whose stock has stopped trading.</td></tr><tr><td class='n'>2026-12-03</td><td class='pg'>Scanner</td><td>One Best Odds option was priced from a quote taken after the close but labeled 3:50 PM, and one card showed no price ladder. Both were live from 5:41 PM to 7:57 PM.</td><td class='fx'>After-close cards price only from the 3:50 PM snapshot, and a page with a failed check is no longer published.</td></tr><tr><td class='n'>2026-12-02</td><td class='pg'>Scanner</td><td>An evening rebuild was live for 25 minutes with 4 adjustment-factor mismatches on three stocks after a dividend.</td><td class='fx'>Code changes can&#x27;t go live without a practice run of the exact version.</td></tr><tr><td class='n'>2026-11-30</td><td class='pg'>Scanner</td><td>The &quot;also found by&quot; list on each setup was blanked whenever the validator removed any setup.</td><td class='fx'>Removing a setup no longer touches the other rows; a test pins it.</td></tr><tr><td class='n'>2026-11-30</td><td class='pg'>Scanner</td><td>The track record sections were incomplete: the Best Odds queue and late-seen trades weren&#x27;t listed, and one book&#x27;s text described an old rule.</td><td class='fx'>Queue, closed trades and late-seen trades are listed; the text matches the rule in force.</td></tr><tr><td class='n'>2026-11-30</td><td class='pg'>Scanner (new layout)</td><td>The &quot;page may be out of date&quot; banner was unreadable (dark text on dark brown) for about four hours.</td><td class='fx'>Light background, dark text.</td></tr><tr><td class='n'>2026-11-29</td><td class='pg'>Scanner</td><td>Option-card hit rates labeled as coming from 499 names were computed from 113, because one data file was skipped silently.</td><td class='fx'>The file is read as stored, and a missing half now stops the run instead of being skipped.</td></tr><tr><td class='n'>2026-11-27</td><td class='pg'>Scanner</td><td>On the Nov 27 early close, option cards were priced from evening quotes and the Best Odds list was empty; after-hours prints between 1 and 4 PM could pass as regular-hours prices.</td><td class='fx'>Early-close days get a 12:30 PM refresh and use the real 1:00 PM close.</td></tr><tr><td class='n'>2026-11-27</td><td class='pg'>Scanner</td><td>The page was live for two hours from a run whose saved results were lost in a file conflict.</td><td class='fx'>Each job group writes its own record file; a rerun restored the results.</td></tr><tr><td class='n'>2026-11-26</td><td class='pg'>Scanner</td><td>A Thanksgiving evening run recorded paper trades dated on the holiday and a Best Odds pick priced from holiday-evening quotes. Levels and entries were right; dates and quote basis were wrong.</td><td class='fx'>Runs on market-closed days rescan and republish only: no option pricing, paper trades or posts.</td></tr><tr><td class='n'>2026-11-25</td><td class='pg'>Scanner</td><td>Open-trade tables printed long unrounded numbers (for example 20.051859999999998).</td><td class='fx'>Prices round to 2 decimals (4 under $1).</td></tr><tr><td class='n'>2026-11-25</td><td class='pg'>Scanner</td><td>After-close option cards were tagged &quot;quotes taken outside market hours&quot; even when priced from the regular-hours snapshot.</td><td class='fx'>The tag shows only on cards priced from a live after-hours pull.</td></tr><tr><td class='n'>2026-11-25</td><td class='pg'>Scanner</td><td>One book&#x27;s text referred to a paper book that had been retired, and the header gave the wrong time for the Nov 27 early-close update.</td><td class='fx'>Text and schedule corrected.</td></tr><tr><td class='n'>2026-11-25</td><td class='pg'>Scanner</td><td>VLO&#x27;s option card showed the snapshot time and volume, though its quotes came from a later live pull.</td><td class='fx'>Each card is stamped with the time of the quotes it was priced from.</td></tr><tr><td class='n'>2026-11-25</td><td class='pg'>Scanner</td><td>FXI&#x27;s last price was 1 cent off (31.44 instead of 31.43) for 7 hours: the close was read before it was final.</td><td class='fx'>A second-source close check runs before publishing.</td></tr><tr><td class='n'>2026-11-25</td><td class='pg'>Scanner</td><td>A late duplicate run crossed midnight and dated the Nov 24 report as Nov 25.</td><td class='fx'>A slot that already ran is skipped; reports carry the session date.</td></tr><tr><td class='n'>2026-11-24</td><td class='pg'>Algo Follow</td><td>An in-progress 1:55 PM price was labeled as the close, and the highest high in our 2024-onward data was called an all-time high.</td><td class='fx'>Labels say exactly what each number is and when it was taken.</td></tr><tr><td class='n'>2026-11-24</td><td class='pg'>Scanner</td><td>Option time stops were one trading day early (counted from the trigger bar, not the entry).</td><td class='fx'>Counted from entry, matching the backtest; a test pins a real example.</td></tr><tr><td class='n'>2026-11-24</td><td class='pg'>Scanner</td><td>Option expected values capped each future target at today&#x27;s bid, which understated out-of-the-money contracts.</td><td class='fx'>Fixed under a predeclared rule change (Amendment 12).</td></tr><tr><td class='n'>2026-11-24</td><td class='pg'>Scanner</td><td>The research table said our price data is not dividend-adjusted. That&#x27;s not true for special dividends (COST&#x27;s $30 dividend rescaled its history).</td><td class='fx'>Wording corrected, with the COST example.</td></tr><tr><td class='n'>2026-11-24</td><td class='pg'>Scanner</td><td>The page listed Crab and Alternate Bat as patterns we scan for, but the current zone rule makes them impossible to form.</td><td class='fx'>The page says they can&#x27;t form under the current rules, and why.</td></tr><tr><td class='n'>2026-11-23</td><td class='pg'>Scanner</td><td>Some paper-trade books logged setups up to one bar late, so only setups that survived their first bar were counted.</td><td class='fx'>A predeclared on-time rule; late-seen setups are listed separately.</td></tr><tr><td class='n'>2026-11-23</td><td class='pg'>Scanner</td><td>After-close cards said &quot;live spot&quot; and gave the run time for what was the previous close.</td><td class='fx'>The close is shown with its own date.</td></tr><tr><td class='n'>2026-11-22</td><td class='pg'>Scanner</td><td>An NFLX option was labeled &quot;near the money&quot; though it was about 16% out of the money (no closer contract passed the liquidity filter on weekend quotes).</td><td class='fx'>Contracts are labeled by how far from the money they are, and cards say when no near-the-money contract qualified.</td></tr><tr><td class='n'>2026-11-23</td><td class='pg'>Scanner</td><td>A pre-launch review found after-close option prices labeled as live, old trial counts in places, errors in the research section, and a menu that jumped between sections.</td><td class='fx'>Fixed in one pass; every number on the page is now tagged and checked against an independent recomputation before publishing.</td></tr>
+</table></div>
+
+</main>
+<footer><div class="wrap">
+<img src="assets/home/dd-logo.png" alt="Due Diligence" width="139" height="34" loading="lazy">
+<p><a href="mailto:hello@duediligence.fyi">hello@duediligence.fyi</a> · <a href="how-we-test.html">How we test</a> · <a href="corrections.html">Corrections</a> · <a href="fingerprints.html">Rule fingerprints</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · © 2026 Lindelof Limited</p>
+</div></footer>
+</body>
+</html>
